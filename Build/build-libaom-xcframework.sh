@@ -266,12 +266,7 @@ cat <<EOF
 Next steps:
 
 1) Put $PRODUCT_NAME.xcframework into your Swift Package as a binary target.
-2) Provide a C shim target with a module.modulemap (do NOT embed it inside the xcframework).
-   Example module.modulemap:
-     module aom [system] {
-       header "aom/aom.h"
-       export *
-     }
+2) Copy headers from $HEADERS_DIR to your C shim target.
 
 For Catalyst, the object files encode iOS min = ${CATALYST_IOS_MIN}. Set '.macOS(.v${CATALYST_MACOS_MIN})' in Package.swift to enforce macOS 11+ at the package level.
 
