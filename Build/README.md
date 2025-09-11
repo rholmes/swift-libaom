@@ -59,6 +59,7 @@ The build prioritizes **reliability, repeatability, performance and size**. It p
 YourPackage/
 ├─ Package.swift
 ├─ Sources/
+│  ├─ libaom.xcframework  # static framework (installed by the script)
 │  └─ Clibaom/
 │     └─ include/
 │        └─ aom/          # headers (installed by the script)
