@@ -6,12 +6,12 @@ set -euo pipefail
 # ==============================
 AOM_TAG="${AOM_TAG:-v3.13.1}"          # libaom release tag (default: v3.13.1 Opaline)
 PRODUCT_NAME="${PRODUCT_NAME:-libaom}" # output framework name
-BUILD_DIR="${BUILD_DIR:-$(pwd)/build-aom}"
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+PACKAGE_ROOT="$( cd "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd )"
+BUILD_DIR="${BUILD_DIR:-$SCRIPT_DIR/build-aom}"
 SRC_DIR="${SRC_DIR:-$BUILD_DIR/src}"
 OUT_DIR="${OUT_DIR:-$BUILD_DIR/out}"
 XC_OUT="${XC_OUT:-$OUT_DIR/$PRODUCT_NAME.xcframework}"
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-PACKAGE_ROOT="$( cd "$SCRIPT_DIR/.." >/dev/null 2>&1 && pwd )"
 SPM_FRAMEWORK_DEST="${SPM_FRAMEWORK_DEST:-$PACKAGE_ROOT/Sources}"  # xcframework install dir
 SPM_HEADERS_DEST="${SPM_HEADERS_DEST:-$PACKAGE_ROOT/Sources/Clibaom/include/aom}"  # shim header install dir
 
@@ -265,9 +265,8 @@ cat <<EOF
 
 Next steps:
 
-1) Put $PRODUCT_NAME.xcframework into your Swift Package as a binary target.
-2) Copy headers from $HEADERS_DIR to your C shim target.
-
-For Catalyst, the object files encode iOS min = ${CATALYST_IOS_MIN}. Set '.macOS(.v${CATALYST_MACOS_MIN})' in Package.swift to enforce macOS 11+ at the package level.
+1) Review the new $PRODUCT_NAME.xcframework in $SPM_FRAMEWORK_DEST
+2) Review the headers that were copied to $SPM_HEADERS_DEST
+3) Test the new framework and commit changes if everything looks good.
 
 EOF
