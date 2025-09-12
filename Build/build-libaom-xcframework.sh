@@ -12,10 +12,10 @@ BUILD_DIR="${BUILD_DIR:-$SCRIPT_DIR/build-aom}"
 SRC_DIR="${SRC_DIR:-$BUILD_DIR/src}"
 OUT_DIR="${OUT_DIR:-$BUILD_DIR/out}"
 XC_OUT="${XC_OUT:-$OUT_DIR/$PRODUCT_NAME.xcframework}"
-SPM_FRAMEWORK_DEST="${SPM_FRAMEWORK_DEST:-$PACKAGE_ROOT/Sources}"  # xcframework install dir
+SPM_XC_DEST="${SPM_XC_DEST:-$PACKAGE_ROOT/Sources}"  # xcframework install dir
 SPM_HEADERS_DEST="${SPM_HEADERS_DEST:-$PACKAGE_ROOT/Sources/Clibaom/include/aom}"  # shim header install dir
 
-# Deployment targets (as requested)
+# Deployment targets
 IOS_MIN=13.0
 IOS_SIM_MIN=13.0
 MACOS_MIN=11.0
@@ -186,7 +186,7 @@ install_headers_into_spm() {
 # Copy xcframework into the SwiftPM target (Sources)
 install_framework_into_spm() {
   local src="$XC_OUT"
-  local dest="$SPM_FRAMEWORK_DEST"
+  local dest="$SPM_XC_DEST"
   echo "==> Installing xcframework into SwiftPM target: $dest"
   mkdir -p "$dest"
   rsync -a --delete "$src" "$dest/"
@@ -265,7 +265,7 @@ cat <<EOF
 
 Next steps:
 
-1) Review the new $PRODUCT_NAME.xcframework in $SPM_FRAMEWORK_DEST
+1) Review the new $PRODUCT_NAME.xcframework in $SPM_XC_DEST
 2) Review the headers that were copied to $SPM_HEADERS_DEST
 3) Test the new framework and commit changes if everything looks good.
 
